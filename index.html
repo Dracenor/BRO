@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORLAG | Soundtrack Quest</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #69ffad;
+    --purple: #b58aff;
+    --cyan: #39dcff;
+    --pink: #ff64cb;
+    --yellow: #ffe66d;
+    --red: #ff6685;
+    --panel: rgba(19, 22, 43, .82);
+    --muted: #aeb8d0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #f5f7ff;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+
+    background:
+        radial-gradient(ellipse at 10% 15%, #842bce38, transparent 38%),
+        radial-gradient(ellipse at 90% 20%, #008cff35, transparent 38%),
+        radial-gradient(ellipse at 50% 95%, #ec328e28, transparent 42%),
+        radial-gradient(ellipse at 70% 55%, #ffe44b12, transparent 35%),
+        linear-gradient(145deg, #070713, #10152b 50%, #090b1b);
+}
+
+/* BACKGROUND */
+
+.star-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    height: 2px;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow:
+        0 0 8px currentColor,
+        0 0 18px currentColor,
+        0 0 30px currentColor;
+    animation: shootingStar linear infinite;
+}
+
+@keyframes shootingStar {
+    0% {
+        transform: translate(0,0) rotate(var(--angle));
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    75% { opacity: .9; }
+    100% {
+        transform: translate(var(--travel-x),var(--travel-y))
+                   rotate(var(--angle));
+        opacity: 0;
+    }
+}
+
+.twinkle-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .55;
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #c4b5fd 99%, transparent),
+        radial-gradient(1px 1px at 60% 35%, #fde68a 99%, transparent),
+        radial-gradient(2px 2px at 85% 15%, #7dd3fc 99%, transparent),
+        radial-gradient(1px 1px at 75% 85%, #f9a8d4 99%, transparent);
+
+    background-size: 270px 240px;
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: .8; }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 49px,
+            #ffffff06 50px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 49px,
+            #ffffff06 50px
+        );
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(920px, 92%);
+    margin: auto;
+    padding: 28px 0 70px;
+}
+
+/* HEADER */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.brand, .tag {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-shadow: 0 0 12px #39dcff65;
+}
+
+.music {
+    border: 1px solid #b58aff80;
+    border-radius: 999px;
+    padding: 10px 19px;
+    background: #241a3caa;
+    color: #e2caff;
+    font: inherit;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 0 15px #b58aff20;
+}
+
+.music:hover {
+    background: #382451;
+    box-shadow: 0 0 25px #b58aff60;
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 58px 10px 35px;
+}
+
+.kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--pink);
+    font-weight: 900;
+    text-shadow: 0 0 15px #ff64cb80;
+}
+
+h1 {
+    font-size: clamp(55px, 11vw, 100px);
+    line-height: 1;
+    margin: 18px 0;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #61eaff,
+        #bd8aff,
+        #ff78d5,
+        #ffe66d
+    );
+
+    background-size: 300% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    animation: gradientMove 6s linear infinite;
+
+    filter: drop-shadow(0 0 22px #a855f755);
+}
+
+@keyframes gradientMove {
+    to { background-position: 300% center; }
+}
+
+.subtitle {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2.2;
+}
+
+/* VINYL */
+
+.disc {
+    width: 120px;
+    height: 120px;
+    margin: 30px auto 20px;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #161b2b 0 5px,
+            #34304b 6px 8px
+        );
+
+    border: 5px solid #34304b;
+
+    box-shadow:
+        0 0 0 2px #a78bfa55,
+        0 0 25px #a855f755,
+        0 0 55px #22d3ee25;
+}
+
+.disc::before {
+    content: "";
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #39dcff, #bd8aff, #ff64cb);
+    border: 5px solid #111522;
+    box-shadow: 0 0 15px #b58aff;
+}
+
+.playing .disc {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* RAINBOW EQUALIZER */
+
+.eq {
+    height: 90px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 4px;
+    margin: 18px auto 17px;
+    max-width: 580px;
+    overflow: hidden;
+}
+
+.eq i {
+    display: block;
+    flex: 1;
+    max-width: 6px;
+    min-width: 2px;
+    height: 6px;
+    border-radius: 8px;
+
+    background: hsl(var(--hue) 100% 65%);
+
+    box-shadow:
+        0 0 8px currentColor,
+        0 0 17px currentColor;
+}
+
+.playing .eq i {
+    animation: rainbowWave .55s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes rainbowWave {
+    from {
+        height: 6px;
+        filter: brightness(.8);
+    }
+    to {
+        height: var(--bar-height);
+        filter: brightness(1.5);
+    }
+}
+
+.trackline {
+    max-width: 260px;
+    height: 4px;
+    margin: auto;
+    background: #ffffff18;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.trackline span {
+    display: block;
+    width: 28%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #39dcff,
+        #a78bfa,
+        #ff64cb,
+        #ffe66d
+    );
+    box-shadow: 0 0 12px #b58aff;
+}
+
+/* PANELS */
+
+.panel {
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        rgba(25, 24, 48, .9),
+        rgba(16, 27, 48, .9),
+        rgba(29, 19, 45, .9)
+    );
+
+    border: 1px solid #a78bfa45;
+    border-radius: 22px;
+    padding: clamp(20px, 4vw, 38px);
+
+    box-shadow:
+        0 18px 55px #0008,
+        0 0 25px #8b5cf61a,
+        inset 0 1px 0 #ffffff15;
+
+    backdrop-filter: blur(12px);
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+
+    background: linear-gradient(
+        125deg,
+        #a855f755,
+        #22d3ee55,
+        #f472b655,
+        #facc1555
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h2 {
+    font-size: clamp(24px, 5vw, 35px);
+    margin: 10px 0;
+}
+
+.desc {
+    color: var(--muted);
+    line-height: 2.2;
+    margin: 10px 0 24px;
+}
+
+/* BUTTONS */
+
+.primary {
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 26px;
+
+    background: linear-gradient(
+        105deg,
+        #67e8f9,
+        #a78bfa 38%,
+        #f0abfc 70%,
+        #fcd34d
+    );
+
+    color: #111124;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+
+    box-shadow:
+        0 7px 24px #a78bfa30,
+        0 0 20px #22d3ee30;
+}
+
+.primary:hover {
+    filter: brightness(1.15);
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #a78bfa75;
+}
+
+.primary:active {
+    transform: scale(.97);
+}
+
+/* CHAPTER */
+
+.chapter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chapter-number {
+    font-size: 12px;
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+.progress-track {
+    height: 8px;
+    background: #ffffff15;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        #39dcff,
+        #a78bfa,
+        #ff64cb,
+        #ffe66d
+    );
+    box-shadow: 0 0 12px #a78bfa;
+    transition: width .4s;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aeb8d0;
+    font-size: 12px;
+}
+
+.question {
+    font-size: clamp(19px, 4vw, 25px);
+    font-weight: 800;
+    line-height: 1.9;
+    margin: 28px 0 20px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.answer {
+    min-height: 58px;
+    border: 1px solid #8b9bbd45;
+    border-radius: 13px;
+    padding: 13px 15px;
+
+    background: linear-gradient(120deg, #20253a, #1a2234);
+    color: #f4f6fb;
+
+    text-align: right;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover {
+    border-color: #c4b5fd;
+    background: linear-gradient(120deg, #302448, #1d3445);
+    box-shadow: 0 0 20px #a78bfa25;
+    transform: translateY(-2px);
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.feedback {
+    min-height: 35px;
+    margin-top: 18px;
+    font-weight: 800;
+}
+
+.good {
+    color: #69ffad;
+    text-shadow: 0 0 10px #69ffad55;
+}
+
+.bad {
+    color: #ff7897;
+}
+
+.next {
+    margin-top: 10px;
+}
+
+.note {
+    font-size: 12px;
+    color: #929cb5;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* COMPLETION */
+
+.center {
+    text-align: center;
+    padding: 30px 8px;
+}
+
+.success-icon {
+    font-size: 55px;
+    color: var(--yellow);
+    margin-bottom: 10px;
+    text-shadow: 0 0 25px #ffe66d;
+    animation: successGlow 2s infinite alternate;
+}
+
+@keyframes successGlow {
+    to {
+        transform: scale(1.15);
+        text-shadow: 0 0 40px #ffe66d;
+    }
+}
+
+.secret {
+    margin-top: 25px;
+    padding: 25px;
+
+    border: 1px solid #b58aff66;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        130deg,
+        #ad8aff18,
+        #39dcff0c,
+        #ff64cb15
+    );
+
+    line-height: 2.3;
+    text-align: right;
+    box-shadow: inset 0 0 25px #a78bfa0a;
+}
+
+.secret b {
+    color: #e1c9ff;
+}
+
+.footer {
+    text-align: center;
+    color: #8790aa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:560px) {
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    .panel {
+        border-radius: 17px;
+    }
+
+    .eq {
+        gap: 2px;
+        height: 65px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="star-field" id="starField"></div>
+<div class="twinkle-field"></div>
+
+<audio id="song" src="music.mp3" loop preload="none"></audio>
+
+<main>
+
+    <div class="top">
+        <div class="brand">THE NOR LORDS • PRIVATE SOUNDTRACK</div>
+        <button class="music" id="musicButton">
+            ♫ <span id="musicLabel">پخش موسیقی</span>
+        </button>
+    </div>
+
+    <header class="hero">
+
+        <div class="kicker">
+            YOUR FRIENDSHIP • YOUR SOUNDTRACK
+        </div>
+
+        <h1>VORLAG</h1>
+
+        <p class="subtitle">
+            ۲۴ سؤال در چهار Chapter؛ از خاطرات قدیمی تا آخرین مرحله.
+            فقط کسی که واقعاً مسلم و این رفاقت رو می‌شناسه
+            می‌تونه به پایان برسه.
+        </p>
+
+        <div class="disc"></div>
+
+        <div class="eq" id="rainbowEq"></div>
+
+        <div class="trackline">
+            <span></span>
+        </div>
+
+    </header>
+
+    <!-- INTRO -->
+
+    <section class="panel" id="intro">
+
+        <div class="tag">ACCESS LEVEL 01</div>
+
+        <h2>آماده‌ای، Vorlag؟</h2>
+
+        <p class="desc">
+            این مأموریت چهار مرحله داره.
+            برای ورود به Chapter بعدی باید تمام سؤال‌های
+            مرحله فعلی رو درست جواب بدی.
+            جواب اشتباه؟ دوباره تلاش کن.
+            مرحله‌های بعد تا زمان باز شدن، اصلاً نمایش داده نمی‌شن.
+        </p>
+
+        <button class="primary" id="startButton">
+            شروع مأموریت ←
+        </button>
+
+        <p class="note">
+            فایل صوتی موردنظرت رو با نام
+            <bdi>music.mp3</bdi>
+            کنار همین فایل HTML قرار بده.
+        </p>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="panel hidden" id="quiz">
+
+        <div class="chapter-head">
+
+            <div>
+                <div class="tag" id="chapterTag"></div>
+                <h2 id="chapterTitle"></h2>
+            </div>
+
+            <div class="chapter-number" id="chapterNumber"></div>
+
+        </div>
+
+        <p class="desc" id="chapterDescription"></p>
+
+        <div class="progress-track">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="meta">
+            <span id="questionCount"></span>
+            <span id="totalCount"></span>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="primary next hidden" id="nextButton">
+            سؤال بعدی ←
+        </button>
+
+        <p class="note">
+            تا وقتی تمام سؤال‌های این Chapter رو درست جواب ندی،
+            مرحله بعد باز نمی‌شه.
+        </p>
+
+    </section>
+
+    <!-- CHAPTER COMPLETE -->
+
+    <section class="panel hidden" id="chapterComplete">
+
+        <div class="center">
+
+            <div class="success-icon">✦</div>
+
+            <div class="tag" id="completeTag"></div>
+
+            <h2>Chapter Cleared</h2>
+
+            <p class="desc" id="completeDescription"></p>
+
+            <button class="primary" id="continueButton">
+                ورود به Chapter بعدی ←
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="panel hidden" id="final">
+
+        <div class="center">
+
+            <div class="tag">ALL CHAPTERS COMPLETED</div>
+
+            <h2 style="color:var(--yellow);font-size:clamp(34px,7vw,52px)">
+                QUEST CLEARED
+            </h2>
+
+            <p class="desc">
+                Vorlag، تمام مرحله‌ها رو پشت سر گذاشتی.
+                این یعنی خاطره‌ها رو هم فراموش نکردی.
+            </p>
+
+            <div class="secret">
+
+                <b>یه پیام مخفی برای احمد:</b>
+
+                <br><br>
+
+                احمد، شاید توی این دنیا آدم‌های زیادی وارد زندگیمون بشن،
+                ولی بعضی رفاقت‌ها معمولی نیستن.
+                پنج سال خاطره، خنده، رقابت، کل‌کل و کلی لحظه
+                که فقط خودمون معنی‌شون رو می‌فهمیم.
+
+                <br><br>
+
+                تو برای من فقط یه دوست نیستی؛
+                از اون آدم‌هایی هستی که بودنشون توی زندگی ارزشمنده.
+                امیدوارم هر جا که هستی موفق و خوشحال باشی
+                و هرچقدر زمان بگذره، این رفاقت همون‌قدر محکم بمونه.
+
+                <br><br>
+
+                <b>
+                    این رفاقت هنوز Chapterهای زیادی برای ادامه دادن داره.
+                    تا ابد، رفیق. — مسلم
+                </b>
+
+            </div>
+
+            <div class="footer">
+                THE NOR LORDS — END OF TRANSMISSION
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* =========================
+   QUESTIONS AND CHAPTERS
+========================= */
+
+const chapters = [
+
+{
+    title: "آغاز یک رفاقت",
+    description: "از اولین برخورد تا خاطره‌هایی که فقط خودتون می‌فهمین.",
+
+    questions: [
+
+        {
+            q: "چند ساله با هم رفیقیم؟",
+            a: ["۳ سال","۴ سال","۵ سال","۷ سال"],
+            correct: 2
+        },
+
+        {
+            q: "اولین بازی‌ای که با هم انجام دادیم چی بود؟",
+            a: ["ماینکرافت بدوارز","Blox Fruits","فورتنایت","کانتر"],
+            correct: 0
+        },
+
+        {
+            q: "اولین بار کجا با هم آشنا شدیم؟",
+            a: ["توی مدرسه","وسط مچ","توی دیسکورد","توی یک گروه"],
+            correct: 1
+        },
+
+        {
+            q: "خنده‌دارترین اتفاقی که با هم داشتیم چی بود؟",
+            a: ["خان مخبر","یک باخت عجیب","گم شدن توی مپ","یک کل‌کل طولانی"],
+            correct: 0
+        },
+
+        {
+            q: "اسم بهترین دوست مسلم چیه؟",
+            a: ["امیر","آرش","علی","رضا"],
+            correct: 1
+        }
+
+    ]
+},
+
+{
+    title: "پرونده‌ی مسلم",
+    description: "اگه مسلم رو خوب بشناسی، این مرحله نباید سخت باشه.",
+
+    questions: [
+
+        {
+            q: "شخصیت موردعلاقه مسلم کیه؟",
+            a: ["GOJO","TOJI","GUN PARK","SHIGARAKI"],
+            correct: 2
+        },
+
+        {
+            q: "مسلم بیشتر چه سبک موسیقی گوش می‌ده؟",
+            a: ["Rap","Rock","Phonk","Pop"],
+            correct: 2
+        },
+
+        {
+            q: "اسم گیمینگ مسلم چیه؟",
+            a: ["Dravenor","Vorlag","TheNorLord","MoslemX"],
+            correct: 0
+        },
+
+        {
+            q: "مسلم توی Blox Fruits بیشتر با چی شناخته می‌شه؟",
+            a: ["Portal","Kitsune","Dragon","Dough"],
+            correct: 1
+        },
+
+        {
+            q: "بزرگ‌ترین هدف مسلم چیه؟",
+            a: ["قوی‌تر شدن","موفقیت","رسیدن به تمام هدف‌ها","همه موارد"],
+            correct: 3
+        },
+
+        {
+            q: "تولد مسلم چه روزیه؟",
+            a: ["۲۱ مهر","۳۱ شهریور","۱۰ آبان","۱ فروردین"],
+            correct: 1
+        }
+
+    ]
+},
+
+{
+    title: "میدان نبرد",
+    description: "اینجا دیگه بحث شناختن سبک بازی و کل‌کل‌های شماست.",
+
+    questions: [
+
+        {
+            q: "کدوم‌مون بیشتر کری می‌خونه؟",
+            a: ["مسلم","احمد","هردو به یک اندازه","هیچ‌کدوم"],
+            correct: 1
+        },
+
+        {
+            q: "کدوم‌مون بیشتر وسط بازی عصبی می‌شه؟",
+            a: ["مسلم","احمد","بستگی به بازی داره","هیچ‌کدوم"],
+            correct: 1
+        },
+
+        {
+            q: "کدوم‌مون بیشتر احتمال داره وسط یک مسابقه خیانت کنه؟",
+            a: ["مسلم","احمد","هردو","هیچ‌کدوم"],
+            correct: 0
+        },
+
+        {
+            q: "اگه مسلم و احمد مقابل یک باس‌فایت قرار بگیرن، کدومشون اول می‌میره؟",
+            a: ["مسلم","احمد","هردو هم‌زمان","باس فرار می‌کنه"],
+            correct: 1
+        },
+
+        {
+            q: "اگه مسلم بگه «این دفعه قطعاً می‌برم»، احتمال بردنش چقدره؟",
+            a: ["۲۵ درصد","۵۰ درصد","۷۵ درصد","۱۰۰ درصد"],
+            correct: 3
+        },
+
+        {
+            q: "کدوم‌مون بیشتر گنده‌گویی می‌کنه؟",
+            a: ["مسلم","احمد","هردو","هیچ‌کدوم"],
+            correct: 1
+        }
+
+    ]
+},
+
+{
+    title: "پیمان نهایی",
+    description: "آخرین مرحله؛ فقط رفیق واقعی تا اینجا دوام میاره.",
+
+    questions: [
+
+        {
+            q: "اگه مسلم یک Fruit رایگان بهت بده، اولین انتخابت چیه؟",
+            a: ["Dragon","Control","Dough","Kitsune"],
+            correct: 0
+        },
+
+        {
+            q: "اگه مجبور باشی یک هفته با یک Ability بازی کنی، کدوم رو انتخاب می‌کنی؟",
+            a: ["GOD HUMAN","DARK BLADE","PORTAL","SOUL GUITAR"],
+            correct: 2
+        },
+
+        {
+            q: "اگه بخوای رفاقتمون رو با یک کلمه توصیف کنی، چی می‌گی؟",
+            a: ["رفاقت","برادری","وفاداری","با یه کلمه توصیف نمی‌شه"],
+            correct: 3
+        },
+
+        {
+            q: "فکر می‌کنی چند سال دیگه هم همین‌قدر رفیق بمونیم؟",
+            a: ["۵ سال","۱۰ سال","تا وقتی بازی کنیم","TO DEATH"],
+            correct: 3
+        },
+
+        {
+            q: "مسلم چند ثانیه از ویدیوی «شیک» تو رو ضبط کرده؟",
+            a: ["۱۵ ثانیه","۳۰ ثانیه","۵۰ ثانیه","۹۰ ثانیه"],
+            correct: 2
+        },
+
+        {
+            q: "مسلم به‌خاطر اون ویدیوی شیک، کدوم Fruit رو ازت گرفت؟",
+            a: ["Venom","Shadow","Blizzard","Mammoth"],
+            correct: 0
+        },
+
+        {
+            q: "مسلم برادرش رو چی صدا می‌کنه؟",
+            a: ["آرش","احمد","محمد","پارسا"],
+            correct: 1
+        }
+
+    ]
+}
+
+];
+
+
+/* =========================
+   QUIZ ENGINE
+========================= */
+
+const $ = id => document.getElementById(id);
+
+const totalQuestions = chapters.reduce(
+    (sum, chapter) => sum + chapter.questions.length,
+    0
+);
+
+let chapterIndex = 0;
+let questionIndex = 0;
+let answered = 0;
+
+
+function showScreen(screenId) {
+
+    ["intro","quiz","chapterComplete","final"].forEach(id => {
+        $(id).classList.toggle("hidden", id !== screenId);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function renderQuestion() {
+
+    const chapter = chapters[chapterIndex];
+    const item = chapter.questions[questionIndex];
+
+    $("chapterTag").textContent =
+        "CHAPTER " + ["I","II","III","IV"][chapterIndex];
+
+    $("chapterTitle").textContent = chapter.title;
+
+    $("chapterDescription").textContent = chapter.description;
+
+    $("chapterNumber").textContent =
+        `مرحله ${chapterIndex+1} از ${chapters.length}`;
+
+    $("questionCount").textContent =
+        `سؤال ${questionIndex+1} از ${chapter.questions.length}`;
+
+    $("totalCount").textContent =
+        `پاسخ‌های درست: ${answered} از ${totalQuestions}`;
+
+    $("progress").style.width =
+        (questionIndex / chapter.questions.length * 100) + "%";
+
+    $("questionText").textContent = item.q;
+
+    $("feedback").textContent = "";
+    $("feedback").className = "feedback";
+
+    $("nextButton").classList.add("hidden");
+
+    $("answers").innerHTML = "";
+
+    item.a.forEach((answer,index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.addEventListener("click", () => {
+            chooseAnswer(index,button);
+        });
+
+        $("answers").appendChild(button);
+
+    });
+
+}
+
+
+function chooseAnswer(index,button) {
+
+    const item = chapters[chapterIndex].questions[questionIndex];
+
+    if(index !== item.correct) {
+
+        $("feedback").textContent =
+            "✕ جواب درست نیست؛ دوباره فکر کن و تلاش کن.";
+
+        $("feedback").className = "feedback bad";
+
+        button.style.borderColor = "#ff6685";
+
+        return;
+    }
+
+    Array.from($("answers").children).forEach(choice => {
+        choice.disabled = true;
+    });
+
+    $("feedback").textContent =
+        "✓ پاسخ درست بود. یک قدم دیگه جلو رفتی.";
+
+    $("feedback").className = "feedback good";
+
+    answered++;
+
+    $("progress").style.width =
+        ((questionIndex+1) / chapters[chapterIndex].questions.length * 100) + "%";
+
+    $("totalCount").textContent =
+        `پاسخ‌های درست: ${answered} از ${totalQuestions}`;
+
+    $("nextButton").classList.remove("hidden");
+
+}
+
+
+/* START */
+
+$("startButton").addEventListener("click", () => {
+
+    chapterIndex = 0;
+    questionIndex = 0;
+    answered = 0;
+
+    showScreen("quiz");
+    renderQuestion();
+
+});
+
+
+/* NEXT QUESTION */
+
+$("nextButton").addEventListener("click", () => {
+
+    if(questionIndex < chapters[chapterIndex].questions.length-1) {
+
+        questionIndex++;
+        renderQuestion();
+
+        return;
+    }
+
+    showScreen("chapterComplete");
+
+    $("completeTag").textContent =
+        "CHAPTER " + ["I","II","III","IV"][chapterIndex] + " COMPLETED";
+
+    $("completeDescription").textContent =
+        chapterIndex === chapters.length-1
+        ? "تمام مرحله‌ها رو پشت سر گذاشتی. پیام نهایی آماده‌ست."
+        : "تمام سؤال‌های این Chapter رو درست جواب دادی؛ مرحله بعد حالا باز شده.";
+
+    $("continueButton").textContent =
+        chapterIndex === chapters.length-1
+        ? "دیدن پیام مخفی ←"
+        : "ورود به Chapter بعدی ←";
+
+});
+
+
+/* UNLOCK NEXT CHAPTER */
+
+$("continueButton").addEventListener("click", () => {
+
+    if(chapterIndex === chapters.length-1) {
+
+        showScreen("final");
+        return;
+
+    }
+
+    chapterIndex++;
+    questionIndex = 0;
+
+    showScreen("quiz");
+    renderQuestion();
+
+});
+
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+const audio = $("song");
+
+$("musicButton").addEventListener("click", async () => {
+
+    if(audio.paused) {
+
+        try {
+
+            await audio.play();
+
+            document.body.classList.add("playing");
+
+            $("musicLabel").textContent = "توقف موسیقی";
+
+        } catch(error) {
+
+            $("musicLabel").textContent = "music.mp3 پیدا نشد";
+
+        }
+
+    } else {
+
+        audio.pause();
+
+        document.body.classList.remove("playing");
+
+        $("musicLabel").textContent = "پخش موسیقی";
+
+    }
+
+});
+
+audio.addEventListener("pause", () => {
+
+    document.body.classList.remove("playing");
+
+    $("musicLabel").textContent = "پخش موسیقی";
+
+});
+
+audio.addEventListener("play", () => {
+
+    document.body.classList.add("playing");
+
+    $("musicLabel").textContent = "توقف موسیقی";
+
+});
+
+
+/* =========================
+   SHOOTING STARS
+========================= */
+
+const starField = $("starField");
+
+const colors = [
+    "#a855f7",
+    "#00c8ff",
+    "#ffea00",
+    "#ff3366",
+    "#00ff99",
+    "#ff8c00",
+    "#ff00dd",
+    "#ffffff",
+    "#38bdf8",
+    "#fb7185"
+];
+
+for(let i = 0; i < 85; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    star.style.color = color;
+    star.style.background = color;
+
+    star.style.width =
+        (Math.random() * 75 + 20) + "px";
+
+    star.style.left =
+        Math.random() * 120 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDuration =
+        (Math.random() * 6 + 3) + "s";
+
+    star.style.animationDelay =
+        (Math.random() * 10) + "s";
+
+    star.style.setProperty(
+        "--angle",
+        (-15 - Math.random() * 45) + "deg"
+    );
+
+    star.style.setProperty(
+        "--travel-x",
+        (-250 - Math.random() * 600) + "px"
+    );
+
+    star.style.setProperty(
+        "--travel-y",
+        (120 + Math.random() * 400) + "px"
+    );
+
+    starField.appendChild(star);
+
+}
+
+
+/* =========================
+   RAINBOW EQUALIZER
+========================= */
+
+const eq = $("rainbowEq");
+
+for(let i = 0; i < 64; i++) {
+
+    const bar = document.createElement("i");
+
+    const hue = (i * 17 + Math.random() * 25) % 360;
+
+    bar.style.setProperty("--hue", hue);
+
+    bar.style.setProperty(
+        "--delay",
+        (Math.random() * 0.8) + "s"
+    );
+
+    bar.style.setProperty(
+        "--bar-height",
+        (25 + Math.random() * 65) + "px"
+    );
+
+    eq.appendChild(bar);
+
+}
+
+</script>
+
+</body>
+</html>
